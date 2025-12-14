@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TeEnvio</title>
+    <style>
+        :root {
+            /* Palette */
+            --primary: #FF8833;
+            /* Vital Orange */
+            --primary-dark: #E66A1F;
+            --bg-color: #F8FAFC;
+            --white: #FFFFFF;
+            --text-main: #1E293B;
+            --text-light: #F8FAFC;
+            --text-muted: #64748B;
+
+            /* UI Tokens */
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --header-curve: 30px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- Components --- */
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            /* Mobile width constraint */
+            margin: 0 auto;
+            background-color: var(--white);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease-out;
+            padding-bottom: 80px;
+            /* Space for fixed button */
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Header Section (Landing) */
+        .hero {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 3rem 1.5rem 4rem;
+            text-align: center;
+            border-bottom-left-radius: var(--header-curve);
+            border-bottom-right-radius: var(--header-curve);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .logo-box {
+            background: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 500;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        /* Content Section */
+        .content {
+            padding: 2rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Feature List */
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-color);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-bg-orange {
+            background-color: #FFE4D6;
+            color: #F97316;
+        }
+
+        .icon-bg-blue {
+            background-color: #E0F2FE;
+            color: #0EA5E9;
+        }
+
+        .icon-bg-green {
+            background-color: #DCFCE7;
+            color: #22C55E;
+        }
+
+        .feature-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Forms */
+        .form-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            padding-top: 3rem;
+            /* Status bar space */
+            border-bottom-left-radius: var(--radius-lg);
+            border-bottom-right-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 136, 51, 0.15);
+            background-color: var(--white);
+        }
+
+        /* Footer / Action Button */
+        .fixed-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, var(--white) 80%, rgba(255, 255, 255, 0));
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .btn-primary {
+            pointer-events: auto;
+            width: 100%;
+            padding: 1.1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Status & Summary */
+        .summary-card {
+            background-color: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tracking Screen Styles */
+        .tracking-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .tracking-icon {
+            width: 100px;
+            height: 100px;
+            background-color: #FFF7ED;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .tracking-message {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .tracking-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Success Screen Styles */
+        .success-checkmark {
+            width: 100px;
+            height: 100px;
+            background-color: #DCFCE7;
+            color: #22C55E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 136, 51, 0.4);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(255, 136, 51, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 136, 51, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- --- Landing Page --- -->
+        <div id="landing-page" class="screen">
+            <div class="hero">
+                <div class="logo-box">
+                    <svg class="logo-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M19.92 12.08L18.29 5.56C18.06 4.65 17.24 4 16.31 4H13V6H16.31L17.5 10.74L15.93 11.23L15.11 8H8.89L8.07 11.23L5.5 10.42V6H4V10.42L2.5 9.95L2 11.45L4.08 12.11C3.44 12.83 3.03 13.92 3 15.08C2.96 17.16 4.64 18.89 6.72 18.92C8.8 18.96 10.5 17.26 10.5 15.18V15H13.5V15.18C13.5 17.26 15.2 18.96 17.28 18.92C19.36 18.89 21.04 17.16 21 15.08C20.97 13.78 20.35 12.63 19.41 11.92L19.92 12.08ZM6.75 17.5C5.51 17.5 4.5 16.49 4.5 15.25C4.5 14.01 5.51 13 6.75 13C7.99 13 9 14.01 9 15.25C9 16.49 7.99 17.5 6.75 17.5ZM17.25 17.5C16.01 17.5 15 16.49 15 15.25C15 14.01 16.01 13 17.25 13C18.49 13 19.5 14.01 19.5 15.25C19.5 16.49 18.49 17.5 17.25 17.5Z" />
+                    </svg>
+                </div>
+                <h1>TeEnvio</h1>
+                <p>Envía lo que quieras, cuando lo necesites</p>
+            </div>
+
+            <div class="content">
+                <h2 class="section-title">¿Cómo funciona?</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon icon-bg-orange">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.36 9l.6 3H5.04l.6-3h12.72M20 4H4v2h16V4zm0 3H4l-1 5v2h1v6h10v-6h4v6h2v-6h1v-2l-1-5zM6 18v-4h6v4H6z" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Cualquier comercio</h3>
+                            <p>Flores, medicinas, abarrotes, tiendas</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon icon-bg-blue">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Para quien más quieres</h3>
+                            <p>Familia, pareja, amigos, colegas</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon icon-bg-green">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Seguro y confiable</h3>
+                            <p>Seguimiento en tiempo real y comprobantes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fixed-footer">
+                <button class="btn-primary" onclick="app.showStep('step1')">Iniciar Sesión</button>
+            </div>
+        </div>
+
+        <!-- --- Core App Steps --- -->
+
+        <!-- Step 1: Sender Info -->
+        <div id="step1" class="screen hidden">
+            <div class="form-header">
+                <h2>Datos del Envío</h2>
+                <p style="opacity: 0.8; font-size: 0.9rem;">Paso 1 de 2</p>
+            </div>
+
+            <div class="content">
+                <div class="form-group">
+                    <label>Nombre del remitente</label>
+                    <input type="text" id="senderName" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label>Nombre del destinatario</label>
+                    <input type="text" id="recipientName" placeholder="Nombre de quien recibe">
+                </div>
+                <div class="form-group">
+                    <label>Dirección del destinatario</label>
+                    <input type="text" id="address" placeholder="Dirección de entrega">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono del destinatario</label>
+                    <input type="tel" id="phone" placeholder="Número de contacto">
+                </div>
+            </div>
+
+            <div class="fixed-footer">
+                <button class="btn-primary" onclick="app.goToStep2()">Continuar</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Selection -->
+        <div id="step2" class="screen hidden">
+            <div class="form-header">
+                <h2>Selecciona tu Producto</h2>
+                <p style="opacity: 0.8; font-size: 0.9rem;">Paso 2 de 2</p>
+            </div>
+
+            <div class="content">
+                <div class="form-group">
+                    <label>Comercio</label>
+                    <select id="store">
+                        <option value="Super Selectos">Super Selectos</option>
+                        <option value="Walmart">Walmart</option>
+                        <option value="Dollar City">Dollar City</option>
+                        <option value="La Despensa de Don Juan">La Despensa de Don Juan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Producto</label>
+                    <select id="product">
+                        <option value="Pasta dental">Pasta dental</option>
+                        <option value="Jabón">Jabón</option>
+                        <option value="Shampoo">Shampoo</option>
+                        <option value="Cereal">Cereal</option>
+                        <option value="Leche">Leche</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="fixed-footer">
+                <button class="btn-primary" onclick="app.goToStep3()">Confirmar Selección</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Confirmation -->
+        <div id="step3" class="screen hidden">
+            <div class="form-header">
+                <h2>Confirmación</h2>
+                <p style="opacity: 0.8; font-size: 0.9rem;">Resumen del pedido</p>
+            </div>
+            <div class="content">
+                <div class="summary-card">
+                    <p id="summaryText" style="line-height: 1.6;"></p>
+                </div>
+            </div>
+            <div class="fixed-footer">
+                <button id="notifyBtn" class="btn-primary" onclick="app.startTracking()">Notificar al
+                    destinatario</button>
+            </div>
+        </div>
+
+        <!-- NEW: Tracking Screen -->
+        <div id="tracking-screen" class="screen hidden">
+            <div class="form-header">
+                <h2>Rastreo de Envío</h2>
+                <p style="opacity: 0.8; font-size: 0.9rem;">En tiempo real</p>
+            </div>
+
+            <div class="tracking-container">
+                <div class="tracking-icon">
+                    <svg width="48" height="48" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5z" />
+                    </svg>
+                </div>
+                <h3 id="trackingMessage" class="tracking-message">Orden confirmada.</h3>
+                <p class="tracking-sub">Actualizando estado...</p>
+            </div>
+        </div>
+
+        <!-- NEW: Final Success Screen -->
+        <div id="final-screen" class="screen hidden">
+            <div class="tracking-container"> <!-- Use same center layout -->
+                <div class="success-checkmark">
+                    <svg width="56" height="56" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </svg>
+                </div>
+                <h3 class="tracking-message">¡Todo listo!</h3>
+                <p class="tracking-sub">Gracias por usar TeEnvio.</p>
+            </div>
+            <div class="fixed-footer">
+                <button class="btn-primary" onclick="app.restart()">Realizar otro pedido</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const app = {
+            data: {
+                sender: '',
+                recipient: '',
+                address: '',
+                phone: '',
+                store: '',
+                product: ''
+            },
+
+            hideAll: () => {
+                document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
+            },
+
+            showStep: (id) => {
+                app.hideAll();
+                document.getElementById(id).classList.remove('hidden');
+                window.scrollTo(0, 0);
+            },
+
+            goToStep2: () => {
+                const fields = ['senderName', 'recipientName', 'address', 'phone'];
+                let valid = true;
+                fields.forEach(f => {
+                    const val = document.getElementById(f).value;
+                    if (!val) valid = false;
+                    app.data[f.replace('Name', '')] = val;
+                });
+                if (!valid) {
+                    alert("Por favor completa todos los campos.");
+                    return;
+                }
+                app.showStep('step2');
+            },
+
+            goToStep3: () => {
+                app.data.store = document.getElementById('store').value;
+                app.data.product = document.getElementById('product').value;
+                const text = `📦 ${app.data.sender} envía un pedido para ${app.data.recipient}.\n\nProducto: ${app.data.product}\nTienda: ${app.data.store}\nDirección: ${app.data.address}`;
+                document.getElementById('summaryText').innerText = text;
+                app.showStep('step3');
+            },
+
+            startTracking: () => {
+                app.showStep('tracking-screen');
+                const msgEl = document.getElementById('trackingMessage');
+
+                // 0 seconds (Immediate)
+                msgEl.innerText = "Orden confirmada. Tu producto será recogido en breve.";
+
+                // 8 seconds
+                setTimeout(() => {
+                    msgEl.innerText = "El conductor repartidor está en camino para recoger tu producto.";
+
+                    // 16 seconds (8 + 8)
+                    setTimeout(() => {
+                        msgEl.innerText = "El conductor repartidor ha recogido tu producto y está en camino para entregarlo al destinatario.";
+
+                        // 24 seconds (16 + 8)
+                        setTimeout(() => {
+                            msgEl.innerText = "El producto ha sido entregado exitosamente.";
+
+                            // Redirect to Final Screen after short delay (e.g. 3s) so user can read the success message
+                            setTimeout(() => {
+                                app.showStep('final-screen');
+                            }, 3000);
+
+                        }, 8000);
+                    }, 8000);
+                }, 8000);
+            },
+
+            restart: () => {
+                document.getElementById('senderName').value = '';
+                document.getElementById('recipientName').value = '';
+                document.getElementById('address').value = '';
+                document.getElementById('phone').value = '';
+                // Go back to landing or step 1?
+                // User said "Realizar otro pedido, el cual debe llevar nuevamente a la página principal." -> Landing Page
+                app.showStep('landing-page');
+            }
+        };
+    </script>
+</body>
+
+</html>
